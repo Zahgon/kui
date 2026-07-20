@@ -14,23 +14,15 @@ def safe_issubclass(__cls: Any, __class: _ClassType) -> TypeGuard[_ClassType]:
 
 
 def is_coroutine_callable(call: Callable) -> TypeGuard[Callable[..., Awaitable]]:
-    if inspect.isroutine(call):
-        return inspect.iscoroutinefunction(call)
-    if inspect.isclass(call):
-        return False
-    return inspect.iscoroutinefunction(getattr(call, "__call__", None))
+    pass
 
 
 def is_async_gen_callable(call: Callable) -> TypeGuard[Callable[..., AsyncGenerator]]:
-    if inspect.isasyncgenfunction(call):
-        return True
-    return inspect.isasyncgenfunction(getattr(call, "__call__", None))
+    pass
 
 
 def is_gen_callable(call: Callable) -> TypeGuard[Callable[..., Generator]]:
-    if inspect.isgeneratorfunction(call):
-        return True
-    return inspect.isgeneratorfunction(getattr(call, "__call__", None))
+    pass
 
 
 def get_raw_handler(handler: Any) -> Any:

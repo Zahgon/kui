@@ -15,13 +15,7 @@ from .utils import safe_issubclass
 def create_json_encoder(
     *json_encoders: typing.Tuple[type, typing.Callable[[typing.Any], typing.Any]],
 ) -> typing.Callable[[typing.Any], typing.Any]:
-    def json_encoder(obj: typing.Any) -> typing.Any:
-        for type_, encoder in json_encoders:
-            if isinstance(obj, type_):
-                return encoder(obj)
-        return to_jsonable_python(obj)
-
-    return json_encoder
+    pass
 
 
 class JSONResponseDocsMetaclass(abc.ABCMeta):
@@ -44,7 +38,6 @@ class JSONResponseDocsMetaclass(abc.ABCMeta):
 
         if isinstance(parameters, tuple):
             assert len(parameters) in (2, 3)
-            # mypy can't check this
             if len(parameters) == 2:
                 (status_code, headers), content = parameters, {}  # type: ignore
             else:
@@ -84,9 +77,7 @@ class JSONResponseDocsMetaclass(abc.ABCMeta):
 
 
 class JSONResponseMixin(metaclass=JSONResponseDocsMetaclass):
-    """
-    JSON response with OpenAPI docs support
-    """
+    pass
 
 
 class FileResponseDocsMetaclass(abc.ABCMeta):
@@ -125,9 +116,7 @@ class FileResponseDocsMetaclass(abc.ABCMeta):
 
 
 class FileResponseMixin(metaclass=FileResponseDocsMetaclass):
-    """
-    File response with OpenAPI docs support
-    """
+    pass
 
 
 class PlainTextResponseDocsMetaclass(abc.ABCMeta):
@@ -157,9 +146,7 @@ class PlainTextResponseDocsMetaclass(abc.ABCMeta):
 
 
 class PlainTextResponseMixin(metaclass=PlainTextResponseDocsMetaclass):
-    """
-    Plain text response with OpenAPI docs support
-    """
+    pass
 
 
 class HTMLResponseDocsMetaclass(abc.ABCMeta):
@@ -189,9 +176,7 @@ class HTMLResponseDocsMetaclass(abc.ABCMeta):
 
 
 class HTMLResponseMixin(metaclass=HTMLResponseDocsMetaclass):
-    """
-    HTML response with OpenAPI docs support
-    """
+    pass
 
 
 class RedirectResponseDocsMetaclass(abc.ABCMeta):
@@ -223,9 +208,7 @@ class RedirectResponseDocsMetaclass(abc.ABCMeta):
 
 
 class RedirectResponseMixin(metaclass=RedirectResponseDocsMetaclass):
-    """
-    Redirect response with OpenAPI docs support
-    """
+    pass
 
 
 class SendEventResponseDocsMetaclass(abc.ABCMeta):
@@ -242,8 +225,6 @@ class SendEventResponseDocsMetaclass(abc.ABCMeta):
             status_code, headers = parameters, {}
         assert isinstance(status_code, int)
 
-        # TODO: Follow the spec
-        # https://github.com/OAI/OpenAPI-Specification/issues/396
         return typing.cast(
             spec.Responses,
             {
@@ -257,9 +238,7 @@ class SendEventResponseDocsMetaclass(abc.ABCMeta):
 
 
 class SendEventResponseMixin(metaclass=SendEventResponseDocsMetaclass):
-    """
-    Send event response with OpenAPI docs support
-    """
+    pass
 
 
 class StreamResponseDocsMetaclass(abc.ABCMeta):
@@ -276,8 +255,6 @@ class StreamResponseDocsMetaclass(abc.ABCMeta):
             status_code, headers = parameters, {}
         assert isinstance(status_code, int)
 
-        # TODO: Follow the spec
-        # https://github.com/OAI/OpenAPI-Specification/issues/1576
         return typing.cast(
             spec.Responses,
             {
@@ -296,6 +273,4 @@ class StreamResponseDocsMetaclass(abc.ABCMeta):
 
 
 class StreamResponseMixin(metaclass=StreamResponseDocsMetaclass):
-    """
-    Stream response with OpenAPI docs support
-    """
+    pass

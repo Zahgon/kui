@@ -72,16 +72,13 @@ class MultimethodRoutes(Routes[ViewType]):
                         route.endpoint.__method__.lower(): staticmethod(route.endpoint),
                     },
                 )
-            # replacing route inplace
             r.endpoint = typing.cast(ViewType, endpoint)
         return self
 
 
 class _MultiMethodView:
-    """
-    Just as a mark
-    """
+    pass
 
 
 def is_multimethod_view(cls: type) -> bool:
-    return isinstance(cls, type) and issubclass(cls, _MultiMethodView)
+    pass

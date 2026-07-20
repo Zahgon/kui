@@ -85,11 +85,9 @@ def asynccontextmanager_lifespan(
     context_manager: Any = None
 
     async def on_startup(app: Kui) -> None:
-        nonlocal context_manager
-        context_manager = context_manager_func(app)
-        await context_manager.__aenter__()
+        pass
 
     async def on_shutdown(app: Kui) -> None:
-        await context_manager.__aexit__(None, None, None)
+        pass
 
     return on_startup, on_shutdown

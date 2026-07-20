@@ -1,8 +1,3 @@
-"""
-OpenAPI specification 3.1.0
-
-https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md
-"""
 
 from __future__ import annotations
 
@@ -127,7 +122,6 @@ class ExternalDocumentation(_ExternalDocumentationRequired, total=False):
     description: str
 
 
-# Beacuse "in" is a key word in python
 _ParameterRequired = TypedDict("_ParameterRequired", {"name": str, "in": str})
 
 
@@ -290,7 +284,6 @@ class XML(TypedDict, total=False):
     wrapped: bool
 
 
-# Beacuse "in" is a key word in python
 _ApiKeyScheme = TypedDict(
     "_ApiKeyScheme",
     {

@@ -154,8 +154,6 @@ def api_key_auth_dependency(
             ),
         ],
     ) -> Annotated[str, {401: {"description": HTTPStatus(401).description}}]:
-        if api_key is None:
-            raise HTTPException(401)
-        return api_key
+        pass
 
     return api_key_auth

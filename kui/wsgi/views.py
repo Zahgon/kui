@@ -17,19 +17,7 @@ def required_method(method: str) -> Callable[[SyncViewType], SyncViewType]:
     headers = {"Allow": ", ".join(allow_methods)}
 
     def decorator(function: SyncViewType) -> SyncViewType:
-        if not isfunction(function):
-            raise TypeError("`required_method` can only decorate function")
-
-        def wrapper(*args, **kwargs):
-            if request.method in allow_methods:
-                return function(*args, **kwargs)
-            elif request.method == "OPTIONS":
-                return HttpResponse(headers=headers)
-            else:
-                return HttpResponse(status_code=405, headers=headers)
-
-        setattr(wrapper, "__method__", method.upper())
-        return typing_cast(SyncViewType, wrapper)
+        pass
 
     return decorator
 
@@ -63,11 +51,8 @@ class HttpView(metaclass=HttpViewMeta):
         return handler()
 
     def http_method_not_allowed(self) -> HttpResponse:
-        return HttpResponse(
-            status_code=405, headers={"Allow": ", ".join(self.__methods__)}
-        )
+        pass
 
     @classmethod
     def options(cls) -> HttpResponse:
-        """Handle responding to requests for the OPTIONS HTTP verb."""
-        return HttpResponse(headers={"Allow": ", ".join(cls.__methods__)})
+        pass

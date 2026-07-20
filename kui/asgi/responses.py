@@ -36,9 +36,7 @@ HttpResponse = baize_asgi.Response
 
 class JSONResponse(JSONResponseMixin, baize_asgi.JSONResponse):
     async def render(self, content: typing.Any) -> bytes:
-        if not self.json_kwargs.get("default"):
-            self.json_kwargs["default"] = request.app.json_encoder
-        return json.dumps(content, **self.json_kwargs).encode(self.charset)
+        pass
 
 
 class FileResponse(
@@ -91,15 +89,7 @@ def TemplateResponse(
     media_type: typing.Optional[str] = None,
     charset: typing.Optional[str] = None,
 ) -> HttpResponse:
-    templates = request.app.templates
-    if templates is None:
-        raise RuntimeError(
-            "You must assign a value to `app.templates` to use TemplateResponse"
-        )
-
-    return templates.TemplateResponse(
-        name, context, status_code, headers, media_type, charset
-    )
+    pass
 
 
 def convert_response(response: typing.Any) -> HttpResponse:

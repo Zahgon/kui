@@ -62,29 +62,20 @@ else:
             super().__init__(context, status_code, headers, media_type, charset)
 
         async def render(self, context: Mapping[str, Any]) -> bytes:
-            if self.env.is_async:
-                text = await self.template.render_async(context)
-            else:
-                text = self.template.render(context)
-            return text.encode(self.charset)
+            pass
 
     @jinja2.pass_context
     def url_for(context: dict, name: str, path_params: Mapping[str, Any]) -> URL:
-        return request.url_for(name, path_params)
+        pass
 
     class Jinja2Templates(Jinja2TemplatesBase):  # type: ignore
-        """
-        templates = Jinja2Templates("dir", "package:dir")
-
-        return templates.TemplateResponse("index.html", {"request": request})
-        """
 
         def __init__(self, *directories: str) -> None:
             super().__init__(*directories)
             self.env.globals["url_for"] = url_for
 
         def get_env(self, loader: jinja2.BaseLoader) -> jinja2.Environment:
-            return jinja2.Environment(loader=loader, enable_async=True, autoescape=True)
+            pass
 
         def TemplateResponse(
             self,
@@ -95,12 +86,4 @@ else:
             media_type: str | None = None,
             charset: str | None = None,
         ) -> _Jinja2TemplateResponse:
-            return _Jinja2TemplateResponse(
-                self.env,
-                name,
-                context,
-                status_code=status_code,
-                headers=headers,
-                media_type=media_type,
-                charset=charset,
-            )
+            pass

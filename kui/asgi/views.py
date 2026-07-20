@@ -21,19 +21,7 @@ def required_method(method: str) -> Callable[[AsyncViewType], AsyncViewType]:
     headers = {"Allow": ", ".join(allow_methods)}
 
     def decorator(function: AsyncViewType) -> AsyncViewType:
-        if not isfunction(function):
-            raise TypeError("`required_method` can only decorate function")
-
-        async def wrapper():
-            if request.method in allow_methods:
-                return await function()
-            elif request.method == "OPTIONS":
-                return HttpResponse(headers=headers)
-            else:
-                return HttpResponse(status_code=405, headers=headers)
-
-        setattr(wrapper, "__method__", method.upper())
-        return typing_cast(AsyncViewType, wrapper)
+        pass
 
     return decorator
 
@@ -64,14 +52,11 @@ class HttpView:
         return await handler()
 
     async def http_method_not_allowed(self) -> HttpResponse:
-        return HttpResponse(
-            status_code=405, headers={"Allow": ", ".join(self.__methods__)}
-        )
+        pass
 
     @classmethod
     async def options(cls) -> HttpResponse:
-        """Handle responding to requests for the OPTIONS HTTP verb."""
-        return HttpResponse(headers={"Allow": ", ".join(cls.__methods__)})
+        pass
 
 
 class SocketView:
@@ -128,12 +113,10 @@ class SocketView:
         return message["text"] if message.get("text") else message["bytes"]
 
     async def on_connect(self) -> None:
-        """Override to handle an incoming websocket connection"""
-        await websocket.accept()
+        pass
 
     async def on_receive(self, data: Any) -> None:
         """Override to handle an incoming websocket message"""
 
     async def on_disconnect(self, close_code: int) -> None:
-        """Override to handle a disconnecting websocket"""
-        await websocket.close(code=close_code)
+        pass

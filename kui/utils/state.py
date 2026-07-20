@@ -6,9 +6,6 @@ from typing import Any, Dict
 
 
 class State(Dict[str, Any]):
-    """
-    An object that can be used to store arbitrary state.
-    """
 
     def __enter__(self):
         if not hasattr(self, "sync_lock"):

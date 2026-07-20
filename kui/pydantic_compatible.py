@@ -26,20 +26,16 @@ if IS_V1:
     DEFINITIONS_KEY = "definitions"
 
     def validate_model(model: Type[BaseModel], v: Any) -> Tuple[Type[BaseModel], Any]:
-        res = model.parse_obj(v)
-        if hasattr(res, "__root__"):
-            return model, res.__root__
-        else:
-            return model, res.__dict__
+        pass
 
     def get_model_fields(model: Type[BaseModel]) -> Dict[str, ModelField]:  # type: ignore
-        return model.__fields__  # type: ignore
+        pass
 
     def get_model_json_schema(model: Type[BaseModel]) -> Dict[str, str]:
-        return copy.deepcopy(model.schema(ref_template=REF_TEMPLATE))
+        pass
 
     def create_root_model(type_: Any) -> Type[BaseModel]:
-        return create_model("RootModel", __root__=(type_, ...))
+        pass
 else:
     from pydantic import RootModel
     from pydantic.fields import FieldInfo
@@ -49,17 +45,13 @@ else:
     DEFINITIONS_KEY = "$defs"
 
     def validate_model(model: Type[BaseModel], v: Any) -> Tuple[Type[BaseModel], Any]:
-        res = model.model_validate(v)
-        if isinstance(res, RootModel):
-            return model, res.root
-        else:
-            return model, res.__dict__
+        pass
 
     def get_model_fields(model: Type[BaseModel]) -> Dict[str, FieldInfo]:  # type: ignore
-        return model.model_fields
+        pass
 
     def get_model_json_schema(model: Type[BaseModel]) -> Dict[str, str]:
-        return copy.deepcopy(model.model_json_schema(ref_template=REF_TEMPLATE))
+        pass
 
     def create_root_model(type_: Any) -> Type[BaseModel]:
-        return RootModel[type_]
+        pass

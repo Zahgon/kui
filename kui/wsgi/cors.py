@@ -42,22 +42,6 @@ def allow_cors(
     config_dict = {k: v for k, v in config_dict.items() if v}
 
     def decorator(endpoint: SyncViewType) -> SyncViewType:
-        def cors_wrapper() -> Any:
-            origin = request.headers.get("origin", None)
-            if origin and any(
-                origin_pattern.fullmatch(origin) for origin_pattern in allow_origins
-            ):
-                # Preflight request
-                if request.method == "OPTIONS":
-                    response = HttpResponse()
-                else:
-                    response = convert_response(endpoint())
-                response.headers.update(config_dict)
-                response.headers["Access-Control-Allow-Origin"] = origin
-                return response
-            else:
-                return endpoint()
-
-        return cors_wrapper  # type: ignore
+        pass
 
     return decorator

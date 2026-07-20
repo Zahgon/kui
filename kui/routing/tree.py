@@ -159,13 +159,4 @@ class RadixTree(Generic[T]):
         return None, None
 
     def iterator(self) -> Iterator[Tuple[str, T]]:
-        stack: List[TreeNode] = [self.root]
-
-        while stack:
-            point = stack.pop()
-            for node in point.next_nodes or ():
-                stack.append(node)
-            if point.route is None:
-                continue
-            path_format, _, endpoint = point.route
-            yield path_format, endpoint
+        pass

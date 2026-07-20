@@ -86,10 +86,10 @@ class HttpRoute(BaseRoute[ViewType]):
             setattr(w, "__docs_tags__", list(self.tags))
 
     def extend_middlewares(self, routes: typing.Iterable[BaseRoute]) -> None:
-        self._extend_middlewares(getattr(routes, "_http_middlewares", []))
+        pass
 
 
 @dataclass
 class SocketRoute(BaseRoute[ViewType]):
     def extend_middlewares(self, routes: typing.Iterable[BaseRoute]) -> None:
-        self._extend_middlewares(getattr(routes, "_socket_middlewares", []))
+        pass

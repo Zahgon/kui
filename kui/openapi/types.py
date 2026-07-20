@@ -9,17 +9,10 @@ from ..pydantic_compatible import IS_V1
 if IS_V1:
 
     class UploadFile(_UploadFile):  # type: ignore
-        """
-        Wrap baize's UploadFile so Pydantic can validate it correctly and generate JSON Schema.
-        """
 
         @classmethod
         def validate(cls, v):
-            if not isinstance(v, _UploadFile):
-                raise TypeError(
-                    f"Expected UploadFile, received {v.__class__.__name__} instead."
-                )
-            return v
+            pass
 
         def __repr__(self):
             return f"File({self.filename})"
@@ -43,17 +36,10 @@ else:
     )
 
     class UploadFile(_UploadFile):  # type: ignore
-        """
-        Wrap baize's UploadFile so Pydantic can validate it correctly and generate JSON Schema.
-        """
 
         @classmethod
         def validate(cls, v):
-            if not isinstance(v, _UploadFile):
-                raise ValueError(
-                    f"Expected UploadFile, received {v.__class__.__name__} instead."
-                )
-            return v
+            pass
 
         def __repr__(self):
             return f"File({self.filename})"

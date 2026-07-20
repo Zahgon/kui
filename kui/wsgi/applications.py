@@ -75,55 +75,15 @@ class Kui:
     def add_exception_handler(
         self, exc_class_or_status_code: int | Type[Exception], handler: ErrorHandlerType
     ) -> None:
-        self.exception_middleware.add_exception_handler(
-            exc_class_or_status_code, handler
-        )
+        pass
 
     def exception_handler(
         self, exc_class_or_status_code: int | Type[Exception]
     ) -> Callable[[ErrorHandlerType], ErrorHandlerType]:
-        def decorator(func: ErrorHandlerType) -> ErrorHandlerType:
-            self.add_exception_handler(exc_class_or_status_code, func)
-            return func
-
-        return decorator
+        pass
 
     def app(self, environ: Environ, start_response: StartResponse) -> Iterable[bytes]:
-        request = self.factory_class.http(environ)
-        with (
-            context_setter(http_connection_var, request),
-            context_setter(request_var, request),
-        ):
-            try:
-                try:
-                    path_params, handler = self.router.search(
-                        "http", request.get("PATH_INFO", "")
-                    )
-                    request["PATH_PARAMS"] = path_params
-                    response = handler()
-                except NoMatchFound:
-                    http_exception: HTTPException[None] = HTTPException(404)
-                    error_handler = self.exception_middleware.lookup_handler(
-                        http_exception
-                    )
-                    if error_handler is None:
-                        raise RuntimeError(
-                            "No exception handler found for HTTPException(404)"
-                        )
-                    response = error_handler(http_exception)
-
-                if isinstance(response, tuple):
-                    response = self.response_converter(*response)
-                else:
-                    response = self.response_converter(response)
-
-                yield from response(environ, start_response)
-            finally:
-                try:
-                    request.exit_stack.__exit__(*sys.exc_info())
-                    request.background_tasks()
-                finally:
-                    request.close()
+        pass
 
     def __call__(
         self, environ: Environ, start_response: StartResponse
@@ -136,44 +96,4 @@ class Kui:
 def create_response_converter(
     converters: Mapping[type, Callable[..., HttpResponse]],
 ) -> functools._SingleDispatchCallable[HttpResponse]:
-    """
-    Create a converter for convert response.
-    """
-
-    @functools.singledispatch
-    def response_converter(*args: Any) -> HttpResponse:
-        raise TypeError(
-            f"Cannot find response_converter handler for this type: {type(args[0])}"
-        )
-
-    def _none(ret: Type[None]) -> NoReturn:
-        raise TypeError(
-            "Get 'None'. Maybe you need to add a return statement to the function."
-        )
-
-    response_converter.register(type(None), _none)
-    response_converter.register(HttpResponse, lambda x: x)
-    response_converter.register(Files, lambda x: x)
-    response_converter.register(Pages, lambda x: x)
-    response_converter.register(Subpaths, lambda x: x)
-    response_converter.register(BaizeRouter, lambda x: x)
-    response_converter.register(Hosts, lambda x: x)
-    response_converter.register(dict, JSONResponse)
-    response_converter.register(list, JSONResponse)
-    response_converter.register(tuple, JSONResponse)
-    response_converter.register(bytes, PlainTextResponse)
-    response_converter.register(str, PlainTextResponse)
-    response_converter.register(GeneratorType, SendEventResponse)
-    response_converter.register(
-        PurePath,
-        lambda filepath, download_name=None: FileResponse(
-            str(filepath), download_name=download_name
-        ),
-    )
-    response_converter.register(URL, RedirectResponse)
-    response_converter.register(BaseModel, JSONResponse)
-
-    for type_, converter in converters.items():
-        response_converter.register(type_, converter)
-
-    return response_converter
+    pass

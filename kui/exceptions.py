@@ -19,51 +19,14 @@ class RequestValidationError(Exception):
         self.in_ = in_
 
     def errors(self) -> List[Dict[str, Any]]:
-        errors = self.validation_error.errors()
-        for error in errors:
-            error["in"] = self.in_  # type: ignore
-        return errors  # type: ignore
+        pass
 
     def json(self, *, indent: Union[None, int] = 2) -> str:
-        return json.dumps(self.errors(), indent=indent, default=str)
+        pass
 
     @staticmethod
     def schema() -> Dict[str, Any]:
-        return {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "loc": {
-                        "title": "Location",
-                        "description": "error field",
-                        "type": "array",
-                        "items": {"type": "string"},
-                    },
-                    "type": {
-                        "title": "Type",
-                        "description": "error type",
-                        "type": "string",
-                    },
-                    "msg": {
-                        "title": "Message",
-                        "description": "error message",
-                        "type": "string",
-                    },
-                    "ctx": {
-                        "title": "Context",
-                        "description": "error context",
-                        "type": "string",
-                    },
-                    "in": {
-                        "title": "In",
-                        "type": "string",
-                        "enum": ["path", "query", "header", "cookie", "body"],
-                    },
-                },
-                "required": ["loc", "type", "msg"],
-            },
-        }
+        pass
 
 
 ErrorHandlerType = TypeVar("ErrorHandlerType", bound=Callable)
@@ -89,23 +52,12 @@ class ExceptionMiddlewareBase(Generic[ErrorHandlerType], abc.ABC):
         exc_class_or_status_code: Union[int, Type[BaseException]],
         handler: ErrorHandlerType,
     ) -> None:
-        if isinstance(exc_class_or_status_code, int):
-            self._status_handlers[exc_class_or_status_code] = handler
-        else:
-            self._exception_handlers[exc_class_or_status_code] = handler
+        pass
 
     def lookup_handler(self, exc: BaseException) -> ErrorHandlerType | None:
-        handler = None
-        if isinstance(exc, HTTPException):
-            handler = self._status_handlers.get(exc.status_code)
-        if handler is None:
-            handler = self._lookup_exception_handler(type(exc))
-        return handler
+        pass
 
     def _lookup_exception_handler(
         self, exc_type: Type[BaseException]
     ) -> ErrorHandlerType | None:
-        for cls in exc_type.__mro__:
-            if cls in self._exception_handlers:
-                return self._exception_handlers[cls]
-        return None
+        pass

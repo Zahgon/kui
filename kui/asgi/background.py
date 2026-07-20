@@ -14,9 +14,6 @@ P = ParamSpec("P")
 
 
 class BackgroundTask:
-    """
-    Background task.
-    """
 
     def __init__(
         self, func: Callable[P, Any], *args: P.args, **kwargs: P.kwargs

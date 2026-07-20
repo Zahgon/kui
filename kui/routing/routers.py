@@ -17,27 +17,14 @@ from .typing import MiddlewareType, ViewType
 
 
 class NoMatchFound(Exception):
-    """
-    Raised by `.search(path)` if no matching route exists.
-    """
+    pass
 
 
 class NoRouteFound(Exception):
-    """
-    Raised by `.url_for(name, **path_params)` if no matching route exists.
-    """
+    pass
 
 
 class HttpRegister(typing.Generic[ViewType]):
-    """
-    shortcut for `self << HttpRoute(path, endpoint, name)`
-
-    example:
-    ```python
-        @routes.http("/path", name="endpoint-name")
-        class Endpoint(HttpViewType): ...
-    ```
-    """
 
     def __init__(self, routes: RouteRegisterMixin[ViewType]) -> None:
         self.__routes = routes
@@ -58,16 +45,7 @@ class HttpRegister(typing.Generic[ViewType]):
         """
 
         def register(endpoint: ViewType) -> ViewType:
-            route: HttpRoute[ViewType] = self.__routes._http_route_class(
-                path, endpoint, name, summary, description, tags
-            )
-            if method != "any":
-                route = route @ self.__routes._required_method_factory(method.upper())
-
-            reduce(operator.matmul, middlewares, route)
-
-            self.__routes <<= route
-            return endpoint
+            pass
 
         return register
 
@@ -168,24 +146,7 @@ class HttpRegister(typing.Generic[ViewType]):
         description: str | None = None,
         tags: typing.Iterable[str] | None = None,
     ) -> typing.Callable[[ViewType], ViewType]:
-        """
-        shortcut for `self << HttpRoute(path, endpoint, name) @ required_method("PUT")`
-
-        example:
-        ```python
-            @routes.http.put("/path", name="endpoint-name")
-            class Endpoint(HttpViewType): ...
-        ```
-        """
-        return self._register_with_method(
-            "put",
-            path,
-            name=name,
-            middlewares=middlewares,
-            summary=summary,
-            description=description,
-            tags=tags,
-        )
+        pass
 
     def patch(
         self,
@@ -197,24 +158,7 @@ class HttpRegister(typing.Generic[ViewType]):
         description: str | None = None,
         tags: typing.Iterable[str] | None = None,
     ) -> typing.Callable[[ViewType], ViewType]:
-        """
-        shortcut for `self << HttpRoute(path, endpoint, name) @ required_method("PATCH")`
-
-        example:
-        ```python
-            @routes.http.patch("/path", name="endpoint-name")
-            class Endpoint(HttpViewType): ...
-        ```
-        """
-        return self._register_with_method(
-            "patch",
-            path,
-            name=name,
-            middlewares=middlewares,
-            summary=summary,
-            description=description,
-            tags=tags,
-        )
+        pass
 
     def delete(
         self,
@@ -226,24 +170,7 @@ class HttpRegister(typing.Generic[ViewType]):
         description: str | None = None,
         tags: typing.Iterable[str] | None = None,
     ) -> typing.Callable[[ViewType], ViewType]:
-        """
-        shortcut for `self << HttpRoute(path, endpoint, name) @ required_method("DELETE")`
-
-        example:
-        ```python
-            @routes.http.delete("/path", name="endpoint-name")
-            class Endpoint(HttpViewType): ...
-        ```
-        """
-        return self._register_with_method(
-            "delete",
-            path,
-            name=name,
-            middlewares=middlewares,
-            summary=summary,
-            description=description,
-            tags=tags,
-        )
+        pass
 
 
 class RouteRegisterMixin(abc.ABC, typing.Generic[ViewType]):
@@ -276,7 +203,7 @@ class RouteRegisterMixin(abc.ABC, typing.Generic[ViewType]):
 
     @property
     def http(self) -> HttpRegister[ViewType]:
-        return HttpRegister(self)
+        pass
 
     def websocket(
         self,
@@ -296,29 +223,13 @@ class RouteRegisterMixin(abc.ABC, typing.Generic[ViewType]):
         """
 
         def register(endpoint: ViewType) -> ViewType:
-            from ..asgi import SocketRoute
-
-            _ = self << reduce(  # type: ignore
-                operator.matmul, middlewares, SocketRoute(path, endpoint, name)
-            )
-            return endpoint
+            pass
 
         return register
 
 
 def _set_tags(tags: typing.Iterable[str] | None = None):
-    def _set_tags_middleware(endpoint: ViewType) -> ViewType:
-        handler = endpoint
-        w: typing.Any
-        if inspect.ismethod(handler):
-            w = handler.__func__
-        else:
-            w = endpoint
-        all_tags = list(getattr(w, "__docs_tags__", [])) + list(tags or [])
-        setattr(w, "__docs_tags__", all_tags)
-        return endpoint
-
-    return _set_tags_middleware
+    pass
 
 
 class Routes(
@@ -386,42 +297,10 @@ class Routes(
         )
 
     def http_middleware(self, middleware: MiddlewareType) -> MiddlewareType:
-        """
-        append middleware in routes
-
-        example:
-        ```
-            @routes.http_middleware
-            def middleware(endpoint):
-                async def wrapper():
-                    return await endpoint()
-                return wrapper
-        ```
-        """
-        if len(self) > 0:
-            raise RuntimeError("Can not append middleware after route")
-
-        self._http_middlewares.append(middleware)
-        return middleware
+        pass
 
     def socket_middleware(self, middleware: MiddlewareType) -> MiddlewareType:
-        """
-        append middleware in routes
-
-        example:
-        ```
-            @routes.socket_middleware
-            def middleware(endpoint):
-                async def wrapper():
-                    await endpoint()
-                return wrapper
-        ```
-        """
-        if len(self) > 0:
-            raise RuntimeError("Can not append middleware after route")
-
-        self._socket_middlewares.append(middleware)
-        return middleware
+        pass
 
 
 _RouteSequence = typing.TypeVar("_RouteSequence", bound=typing.Iterable[BaseRoute])
@@ -517,14 +396,4 @@ class Router(RouteRegisterMixin[ViewType]):
         name: str,
         path_params: typing.Mapping[str, typing.Any] = {},
     ) -> str:
-        if name not in self.routes_mapping:
-            raise NoRouteFound(f"No route with name '{name}' exists")
-
-        path_format, path_convertors, _ = self.routes_mapping[name]
-
-        return path_format.format_map(
-            {
-                name: path_convertors[name].to_string(value)
-                for name, value in path_params.items()
-            }
-        )
+        pass
